@@ -64,7 +64,12 @@ section{padding:55px 0}
 .tel:after{content:"";position:absolute;top:8px;left:50%;width:71px;height:21px;margin-left:-35.5px;border-radius:11px;background:#000;pointer-events:none}
 .ecr{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:35px;background:var(--page)}
 .ecr::-webkit-scrollbar{display:none}
-.ecr img{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.e{position:relative;flex:0 0 100%;aspect-ratio:780/1688;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.e img,.e i{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
+.e .b{top:auto;bottom:0}
+.e .s{opacity:0}
+.e i{opacity:0}
+.e i.dgt{left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#1A1A1A40}
 .leg{margin-top:34px;font-weight:800;font-size:1.0625rem;line-height:1.4}
 .pts{display:flex;justify-content:center}
 .pts button{width:34px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
@@ -217,10 +222,10 @@ footer p a{display:inline-block;padding:5px 0}
   <div class="p">
     <button class="fl g" type="button" aria-label="Écran précédent" disabled></button>
     <div class="tel"><div class="ecr" id="ecr" tabindex="0" role="group" aria-label="Quatre écrans de l'appli">
-      <img src="images/ecran-feed.webp" width="780" height="1688" data-l="Trouve un repas près de chez toi" alt="Les invitations proches, un taco offert par Hugo samedi et un ramen partagé avec Samir lundi">
-      <img src="images/ecran-creer.webp" width="780" height="1688" loading="lazy" data-l="Ou propose le tien" alt="La page pour créer une invitation, avec le type, le restaurant, le jour et l'heure">
-      <img src="images/ecran-profil.webp" width="780" height="1688" loading="lazy" data-l="Regarde avec qui tu manges" alt="Le profil d'Inès L., 27 ans, libraire à Paris, notée 4,7 sur 5">
-      <img src="images/ecran-chat.webp" width="780" height="1688" loading="lazy" data-l="Écrivez-vous avant le repas" alt="Une conversation avec Inès, ils se donnent rendez-vous à 13h devant le resto">
+      <div class="e" data-l="Trouve un repas près de chez toi" role="img" aria-label="Les invitations proches, un taco offert par Hugo samedi et un ramen partagé avec Samir lundi"><img src="images/ecran-feed.webp?v=2" width="780" height="1908" alt=""><img src="images/ecran-feed-haut.webp" width="780" height="360" alt=""><img class="b" src="images/ecran-feed-bas.webp" width="780" height="248" alt=""></div>
+      <div class="e" data-l="Ou propose le tien" role="img" aria-label="Camille cherche un resto, choisit Casa Taco, publie, et son invitation apparaît dans le Feed"><img src="images/ecran-creer.webp?v=2" width="780" height="1688" loading="lazy" alt=""><img class="s" src="images/ecran-creer-2.webp" width="780" height="1688" loading="lazy" alt=""><img class="s" src="images/ecran-creer-3.webp" width="780" height="1688" loading="lazy" alt=""><img class="s" src="images/ecran-creer-4.webp" width="780" height="1688" loading="lazy" alt=""><img class="s" src="images/ecran-creer-5.webp" width="780" height="1688" loading="lazy" alt=""><i class="dgt" style="top:30.2%"></i><i class="dgt" style="top:92.1%"></i></div>
+      <div class="e" data-l="Regarde avec qui tu manges" role="img" aria-label="Le profil d'Inès L., 27 ans, libraire à Paris, notée 4,7 sur 5"><img src="images/ecran-profil.webp?v=2" width="780" height="1968" loading="lazy" alt=""><img src="images/ecran-profil-haut.webp" width="780" height="214" loading="lazy" alt=""></div>
+      <div class="e" data-l="Écrivez-vous avant le repas" role="img" aria-label="Une conversation avec Inès, ils se donnent rendez-vous à 13h devant le resto"><img src="images/ecran-chat.webp?v=2" width="780" height="1688" loading="lazy" alt=""><img class="s" src="images/ecran-chat-0.webp" width="780" height="1688" loading="lazy" alt=""></div>
     </div></div>
     <button class="fl d" type="button" aria-label="Écran suivant"></button>
   </div>
@@ -366,7 +371,7 @@ footer p a{display:inline-block;padding:5px 0}
       if(k<1)raf=requestAnimationFrame(pas);else rail.classList.remove('auto');
     });
   }
-  function suite(){clearTimeout(timer);if(libre&&vu&&!document.hidden&&fin()>21)timer=setTimeout(function(){go(cur?0:1,DUREE);suite()},PAUSE+DUREE)}
+  function suite(){clearTimeout(timer);if(libre&&vu&&!document.hidden&&fin()>21)timer=setTimeout(function(){if(!joue())go(cur?0:1,DUREE);suite()},PAUSE+DUREE)}
   function stop(){libre=false;clearTimeout(timer)}
   function main(){stop();cancelAnimationFrame(raf);rail.classList.remove('auto')}
   bs.forEach(function(b){b.addEventListener('click',function(){stop();go(+b.dataset.i,400)})});
@@ -384,7 +389,7 @@ footer p a{display:inline-block;padding:5px 0}
 
   // Le téléphone : au doigt, avec les points ou les flèches, jamais tout seul
   var ecr=document.getElementById('ecr'),leg=document.getElementById('leg'),pts=document.querySelectorAll('.pts button'),fg=document.querySelector('.fl.g'),fd=document.querySelector('.fl.d'),ou=0,anim=0;
-  function pose(i){if(i===ou)return;ou=i;leg.textContent=ecr.children[i].dataset.l;pts.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});fg.disabled=!i;fd.disabled=i===pts.length-1}
+  function pose(i){if(i===ou)return;ou=i;leg.textContent=ecr.children[i].dataset.l;pts.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});fg.disabled=!i;fd.disabled=i===pts.length-1;scene(i)}
   function ecran(i){
     i=Math.max(0,Math.min(pts.length-1,i));cancelAnimationFrame(anim);
     var a=ecr.scrollLeft,z=i*ecr.clientWidth,t0=0;pose(i);
@@ -398,6 +403,40 @@ footer p a{display:inline-block;padding:5px 0}
   ecr.addEventListener('touchstart',function(){cancelAnimationFrame(anim);ecr.style.scrollSnapType=''},ici);
   ecr.addEventListener('scroll',function(){if(!ecr.style.scrollSnapType)pose(Math.round(ecr.scrollLeft/ecr.clientWidth))},{passive:true});
   addEventListener('resize',function(){ecr.scrollLeft=ou*ecr.clientWidth});
+
+  // La vie dans les écrans : une petite scène par écran, rejouée quand on y revient (demande d'Orhan, 30/12)
+  // Tout est posé d'avance avec des délais, donc pause, reprise et remise à zéro d'un seul geste
+  var es=ecr.querySelectorAll('.e'),sc=[],la=false,doigt=false,tour=0,LENT='cubic-bezier(.45,0,.25,1)';
+  // [haut, bas] de chaque message sur l'écran de 844 de haut
+  var bulles=[[121.6,187.4],[197.4,264.2],[274.2,340],[350,416.8],[426.8,513.7],[523.7,590.5]];
+  if(!calme&&ecr.animate)bulles.forEach(function(y){var b=es[3].querySelector('img').cloneNode();b.className='s m';b.style.clipPath='inset('+y[0]/8.44+'% 0 '+(844-y[1])/8.44+'% 0)';es[3].appendChild(b)});
+  function joue(){return la&&sc.some(function(a){return a.playState!=='finished'})}
+  function anime(x,k,delay,duration,easing){sc.push(x.animate(k,{delay:delay,duration:duration,easing:easing||'ease-out',fill:'both'}))}
+  function glisse(x,n,ms){var z='translateY('+-n*ecr.clientWidth/390+'px)',d=ms+900+1400;anime(x,[{transform:'none',easing:LENT},{transform:z,offset:ms/d},{transform:z,offset:(ms+900)/d,easing:LENT},{transform:'none'}],500,d,'linear')}
+  function paraitre(x,t){anime(x,[{opacity:0},{opacity:1}],t,200)}
+  function appui(x,t){anime(x,[{opacity:0,transform:'scale(1)'},{opacity:1,transform:'scale(1)',offset:.4},{opacity:1,transform:'scale(.85)',offset:.7},{opacity:0,transform:'scale(1)'}],t,500)}
+  function bouge2(){if(la&&!doigt&&!document.hidden)sc.forEach(function(a){if(a.playState==='paused')a.play()});else sc.forEach(function(a){if(a.playState!=='finished')a.pause()})}
+  function scene(i){
+    var vieux=sc,n=++tour,e=es[i],im=[].slice.call(e.querySelectorAll('img'));sc=[];
+    setTimeout(function(){vieux.forEach(function(a){a.cancel()})},vieux.length?320:0);
+    if(calme||!e.animate||!la)return;
+    im.forEach(function(x){x.loading='eager'});
+    Promise.all(im.map(function(x){return x.decode().catch(function(){})})).then(function(){
+      setTimeout(function(){
+        if(n!==tour)return;
+        if(i===0)glisse(im[0],100,1400);
+        if(i===1){var d=e.querySelectorAll('.dgt');[1400,2800,4100,5500].forEach(function(t,k){paraitre(im[k+1],t)});appui(d[0],2200);appui(d[1],4900)}
+        if(i===2)glisse(im[0],130,1500);
+        if(i===3){e.querySelectorAll('.m').forEach(function(b,k){anime(b,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],500+k*700,240)})}
+        bouge2();
+      },vieux.length&&i!==3?330:0);
+    });
+  }
+  if(calme)es[1].querySelectorAll('.s')[3].style.opacity=1;else if(ecr.animate)es[3].querySelector('.s').style.opacity=1;
+  ecr.addEventListener('touchstart',function(){doigt=true;bouge2()},ici);
+  ['touchend','touchcancel'].forEach(function(t){ecr.addEventListener(t,function(){doigt=false;bouge2()},ici)});
+  document.addEventListener('visibilitychange',bouge2);
+  new IntersectionObserver(function(x){la=x[0].intersectionRatio>=.6;if(la&&!sc.length)scene(ou);else bouge2()},{threshold:[0,.6]}).observe(ecr);
 
   // Les photos se posent une seule fois en arrivant à l'écran
   if(!calme){
