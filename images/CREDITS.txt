@@ -9,4 +9,5 @@ pizza.png  icône de l'appli FoodFriends. et-toi.png  texte en police Pacifico (
 Police Nunito, licence OFL (fonts/Nunito-OFL.txt)
 ecran-*.webp  captures de l'appli FoodFriends, personnes et restaurants inventés
 seul.jpg  https://www.pexels.com/photo/5177136/
+photos de plats dans ecran-profil.webp  découpes de plat.jpg et de https://www.pexels.com/photo/30818113/
 visage-*.webp et visages dans ecran-*.webp  inventés par IA (thispersondoesnotexist.com, StyleGAN2 de NVIDIA), sauf Inès, créée avec Kling le 14/12/2026. Aucune vraie personne
