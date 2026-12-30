@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FoodFriends – Fini de manger solo, rencontre du monde au resto à Paris</title>
-<meta name="description" content="Rencontre du monde à Paris autour d'un bon repas. FoodFriends te met en relation avec quelqu'un près de chez toi pour partager un resto. Invite, fais-toi inviter ou partage l'addition.">
+<meta name="description" content="Rencontre du monde à Paris autour d'un bon repas. Trouve quelqu'un avec qui manger au resto, invite ou partage l'addition. Gratuit pendant le lancement.">
+<link rel="canonical" href="https://foodfriends.app/">
 <meta property="og:title" content="FoodFriends – Fini de manger solo">
-<meta property="og:description" content="Partage un bon repas au resto avec quelqu'un de nouveau, près de chez toi à Paris.">
+<meta property="og:description" content="Trouve quelqu'un avec qui manger au resto, à Paris et alentours.">
 <meta property="og:image" content="https://foodfriends.app/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,682 +18,393 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FoodFriends – Fini de manger solo">
-<meta name="twitter:description" content="Partage un bon repas au resto avec quelqu'un de nouveau, près de chez toi à Paris.">
+<meta name="twitter:description" content="Trouve quelqu'un avec qui manger au resto, à Paris et alentours.">
 <meta name="twitter:image" content="https://foodfriends.app/images/apercu-partage.jpg">
 <meta name="theme-color" content="#FF6B35">
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
+<link rel="preload" href="fonts/Nunito_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-@font-face { font-family: 'Pacifico'; src: url('Pacifico-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/Nunito_500Medium.ttf)}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/Nunito_700Bold.ttf)}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/Nunito_800ExtraBold.ttf)}
+/* Espaces au nombre d'or : 5, 8, 13, 21, 34, 55, 89 */
+:root{--page:#FFF8F5;--ink:#1A1A1A;--soft:#4F4A45;--orange:#FF6B35;--orange-ink:#C2410C;--navy:#1E3A5F;--peach:#FFE4D4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:500 1.0625rem/1.55 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h1{font-size:2.25rem;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:1.875rem;line-height:1.15;letter-spacing:-.02em}
+h3{font-size:1.25rem;line-height:1.3}
+p{text-wrap:pretty}
+.wrap{max-width:1040px;margin:0 auto;padding:0 21px}
+section{padding:55px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.store{display:flex;align-items:center;justify-content:center;gap:13px;min-height:55px;padding:8px 21px;border-radius:28px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:1.0625rem;transition:transform .12s ease-out}
+.store:active{transform:scale(.97)}
+.store svg{width:21px;height:21px;flex:none}
 
-:root {
-  --orange: #FF6B35;
-  --orange-dark: #e8550a;
-  --orange-bg: #fff8f5;
-  --orange-border: #ffd5c0;
-  --navy: #1e3a5f;
-  --purple: #8B5CF6;
-  --green: #22c55e;
-  --bg: #f8f6f4;
-  --surface: #ffffff;
-  --text: #1a1a1a;
-  --text-2: #555555;
-  --dark: #1a1a1a;
-  --radius: 22px;
-}
+/* Accueil */
+.hero{background:var(--orange)}
+.hero .im{position:relative;overflow:hidden}
+.hero .im img{width:100%;aspect-ratio:1.35;object-fit:cover}
+.logo{position:absolute;top:13px;right:13px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:5px 15px 5px 5px;border-radius:23px;background:#fff;font-weight:800;font-size:1.0625rem;color:var(--ink);text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:50%}
+.hero .tx{padding:21px 21px 34px}
+.hero .lead{margin:5px 0 21px;font-size:1.1875rem;line-height:1.4;font-weight:700}
+.under{margin-top:13px;font-size:.9375rem;line-height:1.45;font-weight:700;text-align:center}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-#telecharger { scroll-margin-top: 120px; scroll-margin-bottom: 70px; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-.script { font-family: 'Pacifico', cursive; font-weight: 400; }
+/* L'appli dans un téléphone, un écran à la fois */
+.app{background:var(--peach);text-align:center}
+.app .in{margin-top:5px}
+.tel{position:relative;width:280px;margin:21px auto 0;border:7px solid var(--ink);border-radius:42px;background:var(--ink);box-shadow:0 21px 34px #3c281433}
+.tel:after{content:"";position:absolute;top:8px;left:50%;width:71px;height:21px;margin-left:-35.5px;border-radius:11px;background:#000;pointer-events:none}
+.ecr{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:35px;background:var(--page)}
+.ecr::-webkit-scrollbar{display:none}
+.ecr img{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.leg{margin-top:34px;font-weight:800;font-size:1.0625rem;line-height:1.4}
+.pts{display:flex;justify-content:center}
+.pts button{width:34px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pts button:before{content:"";width:8px;height:8px;border-radius:50%;background:#1A1A1A59;transition:background-color .2s ease-out}
+.pts button[aria-current=true]:before{background:var(--orange-ink)}
+.fl{display:none}
 
-/* ─── Bandeau du haut ─── */
-.nav {
-  position: sticky; top: 0; z-index: 10;
-  background: rgba(248, 246, 244, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid #eae6df;
-}
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; }
-.logo img { width: 36px; height: 36px; border-radius: 9px; }
-.nav-links { display: flex; gap: 26px; align-items: center; }
-.nav-links a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--text-2); }
-.nav-links a:hover { color: var(--orange); }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 22px; border-radius: 999px;
-  font-weight: 700; font-size: 15px; text-decoration: none;
-  border: 2px solid var(--dark);
-  transition: transform .15s ease;
-}
-.btn:hover { transform: translateY(-2px); }
-.btn-orange { background: var(--orange); color: #fff; }
-.nav .btn { padding: 8px 18px; font-size: 14px; }
-.nav-links .btn { color: #fff; }
+/* Les deux tickets */
+.deuxt{padding-top:55px}
+.deuxt h2,.deuxt .in{text-align:center}
+.deuxt .in{margin-top:5px;color:var(--soft)}
+.seg{display:flex;max-width:348px;margin:21px auto 0;background:#F0E6DE;border-radius:25px;padding:3px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:22px;background:none;font:700 1rem/1.2 Nunito,system-ui,sans-serif;color:var(--soft);cursor:pointer;transition:background-color .3s ease-out,color .3s ease-out}
+.seg button[aria-pressed=true]{background:var(--orange);color:var(--ink);font-weight:800}
+.seg button[data-i="1"][aria-pressed=true]{background:var(--navy);color:#fff}
+.rail{display:flex;gap:13px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -21px;padding:21px 21px 34px;scroll-padding:0 21px}
+.rail::-webkit-scrollbar{display:none}
+.rail.auto{scroll-snap-type:none}
+.sl{flex:0 0 min(100% - 21px,440px);scroll-snap-align:center}
+.sl>img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:50% 0;border-radius:21px}
+.tk{--c:var(--orange);--ct:var(--orange-ink);position:relative;display:flex;margin:-55px 8px 0;filter:drop-shadow(0 5px 13px #3c281433)}
+.split .tk{--c:var(--navy);--ct:var(--navy)}
+.tk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.band{position:relative;width:65px;flex:none;display:flex;align-items:center;justify-content:center}
+.band span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-weight:800;font-size:.9375rem;letter-spacing:.04em;white-space:nowrap}
+.body{position:relative;flex:1;min-width:0;padding:13px 21px 13px 26px}
+.rh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ico{width:34px;height:34px;flex:none;background:var(--c);-webkit-mask:url(images/pizza.png) center/contain no-repeat;mask:url(images/pizza.png) center/contain no-repeat}
+.split .ico{-webkit-mask-image:url(images/burger.png);mask-image:url(images/burger.png)}
+.pay{font-weight:700;color:var(--ct)}
+.when{border:solid #DDD6CE;border-width:1px 0;margin:8px 0;padding:5px 0;text-align:center;font-weight:700}
+.who{display:flex;align-items:center;gap:13px}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.who small{display:block;font-size:.9375rem;line-height:1.3;color:var(--soft)}
+.who b{display:block;line-height:1.3}
+.mot{margin-top:8px;font-style:italic;line-height:1.45}
+.ex{font-size:.9375rem;color:var(--soft);text-align:center}
 
-/* ─── Haut de page ─── */
-.hero {
-  background: radial-gradient(circle at 15% 20%, #4a2614 0%, #2b160c 60%);
-  color: #fff; overflow: hidden; position: relative;
-}
-.hero .wrap {
-  display: grid; grid-template-columns: minmax(0, 560px); min-height: 620px;
-  align-items: center; padding-top: 90px; padding-bottom: 30px;
-  position: relative; z-index: 1;
-}
-.sticker {
-  display: inline-block; background: #fff; color: var(--orange);
-  padding: 5px 16px; border-radius: 999px; font-size: 16px;
-  transform: rotate(-3deg); border: 2px solid var(--dark);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
-  margin: 8px 0 14px;
-}
-.hero h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.08; font-weight: 900; letter-spacing: -1px; margin-bottom: 20px; }
-.hero p.lead { font-size: 19px; opacity: .95; max-width: 520px; margin-bottom: 14px; }
-.hero .chute { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.4; margin-bottom: 30px; color: #FF8A55; }
-.hero .store { background: var(--orange); border-color: var(--orange); }
-.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-.store {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--dark); color: #fff; text-decoration: none;
-  padding: 10px 20px; border-radius: 14px; min-width: 190px;
-  border: 2px solid var(--dark);
-}
-.store svg { width: 26px; height: 26px; flex-shrink: 0; }
-.store small { display: block; font-size: 11px; opacity: .75; line-height: 1.2; }
-.store strong { display: block; font-size: 17px; line-height: 1.2; }
-.store.soon { background: rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.5); cursor: default; }
-.hero .note { font-size: 14px; opacity: .85; padding-bottom: 60px; }
-.app-phone {
-  position: absolute; right: 14px; bottom: -34px; width: 92px; z-index: 2;
-  padding: 5px; background: #111; border-radius: 20px;
-  box-shadow: 0 0 0 2px #444, 0 22px 50px rgba(0, 0, 0, 0.35); transform: rotate(-6deg);
-}
-.app-phone::before {
-  content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
-  width: 24px; height: 6px; background: #111; border-radius: 999px; z-index: 1;
-}
-.app-phone img { width: 100%; display: block; border-radius: 16px; }
-.step-visual { position: relative; }
-.chip {
-  position: absolute; background: #fff; color: var(--text); font-weight: 800; font-size: 15px;
-  padding: 8px 14px; border-radius: 999px; border: 2px solid var(--dark);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.85); white-space: nowrap;
-}
-
-.hero-img {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 52%;
-  background: url('images/hero-duo-carre.jpg') 30% center / cover;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 16%);
-}
-
-@media (max-width: 1100px) {
-  .hero-img {
-    width: 100%; bottom: auto; height: 440px; background-position: center 22%;
-    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-  }
-  .hero .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-top: 420px; min-height: 0; }
-  .hero p.lead { margin-left: auto; margin-right: auto; }
-  .hero .stores { justify-content: center; }
-}
-
-/* Tout est dans l'appli */
-.fonctions-grid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 50px; align-items: center; }
-.fonctions-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.fonction {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--surface); border: 2px solid var(--dark); border-radius: 18px;
-  padding: 20px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.9);
-}
-.fonction .ico {
-  font-size: 22px; width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
-  display: flex; align-items: center; justify-content: center; background: var(--orange-bg);
-}
-.fonction h3 { font-size: 17px; margin-bottom: 4px; }
-.fonction p { color: var(--text-2); font-size: 15px; line-height: 1.5; }
-.fonctions-phone { display: flex; justify-content: center; }
-.app-phone.app-phone-grand {
-  position: relative; right: auto; bottom: auto; width: 240px;
-  padding: 10px; border-radius: 40px; transform: rotate(3deg);
-}
-.app-phone.app-phone-grand::before { top: 16px; width: 56px; height: 13px; }
-.app-phone.app-phone-grand img { border-radius: 31px; }
-
-/* ─── Sections ─── */
-section { padding: 90px 0; }
-.kicker { color: var(--orange); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; font-size: 13px; margin-bottom: 10px; }
-h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; font-weight: 900; letter-spacing: -.5px; margin-bottom: 16px; }
-.intro { font-size: 18px; color: var(--text-2); max-width: 640px; margin-bottom: 48px; }
-.center { text-align: center; }
-.center .intro { margin-left: auto; margin-right: auto; }
-
-.card {
-  background: var(--surface); border: 2px solid var(--dark);
-  border-radius: var(--radius); padding: 28px;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.9);
-}
-
-/* Le probleme */
-.probleme { padding: 70px 0 10px; }
-.probleme .question { font-size: clamp(19px, 2.4vw, 24px); font-weight: 700; margin-bottom: 10px; }
-.probleme .reponse { font-family: 'Pacifico', cursive; color: var(--orange); font-size: clamp(24px, 3vw, 32px); margin-top: 22px; }
-
-
-.probleme-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
-.probleme-visual { position: relative; }
-.probleme-visual img {
-  width: 100%; aspect-ratio: 9 / 7; object-fit: cover;
-  border-radius: var(--radius); border: 2px solid var(--dark);
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.9); transform: rotate(-2deg);
-}
-.probleme .chip-e { bottom: -16px; right: 14px; transform: rotate(2deg); color: var(--orange-dark); }
-.step-photo {
-  width: calc(100% + 56px); max-width: none; margin: -28px -28px 0; aspect-ratio: 7 / 5; object-fit: cover;
-  border-radius: 20px 20px 0 0; border-bottom: 2px solid var(--dark);
-}
-.step .num { position: relative; margin-top: -23px; background: var(--orange); }
-.resto .resto-card { padding: 0; overflow: hidden; background: var(--surface); }
-.resto-visual { position: relative; }
-.resto-visual img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid var(--dark); }
-.resto-visual .badge-partner { position: absolute; top: 16px; left: 16px; }
-.resto-card h3 { padding: 22px 28px 0; }
-.resto-card p { padding: 0 28px 28px; }
-
-/* Etapes */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.step .num {
-  width: 46px; height: 46px; border-radius: 50%;
-  background: var(--orange); color: #fff; font-weight: 900; font-size: 20px;
-  display: flex; align-items: center; justify-content: center;
-  border: 2px solid var(--dark); margin-bottom: 18px;
-}
-.step h3 { font-size: 21px; margin-bottom: 8px; }
-.step p { color: var(--text-2); }
-
-/* Inviter / partager */
-.formules { background: var(--surface); border-top: 1px solid #eae6df; border-bottom: 1px solid #eae6df; }
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.formule { padding: 0; overflow: hidden; }
-.formule .band { padding: 18px 28px; font-weight: 800; font-size: 18px; color: #fff; border-bottom: 2px solid var(--dark); }
-.formule.invite .band { background: var(--orange); }
-.formule.split .band { background: var(--navy); }
-.formule .body { padding: 26px 28px 30px; }
-.formule-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 2px solid var(--dark); }
-.formule h3 { font-size: 24px; margin-bottom: 10px; }
-.formule p { color: var(--text-2); margin-bottom: 14px; }
-.formule ul { list-style: none; display: grid; gap: 8px; }
-.formule li::before { content: "✓"; font-weight: 900; margin-right: 10px; }
-.formule.invite li::before { color: var(--orange); }
-.formule.split li::before { color: var(--navy); }
-
-/* Captures */
-.gallery {
-  display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 6px 20px 26px; margin: 0 -20px;
-  scrollbar-width: thin;
-}
-.gallery img {
-  width: 250px; flex-shrink: 0; border-radius: 24px; scroll-snap-align: center;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-}
+/* Comment ça marche */
+.how{background:var(--navy);color:#fff}
+.how ol{list-style:none;margin-top:34px;display:grid;gap:55px}
+.how li p{color:#E4EAF2;margin-top:5px}
+.how li>img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:21px;margin-bottom:21px}
+.how h3{display:flex;gap:13px;align-items:center}
+.n{width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--ink);font-size:1.0625rem;display:grid;place-items:center;flex:none}
+.cand{background:var(--page);border-radius:21px;padding:8px 13px;margin-bottom:21px;color:var(--ink)}
+.cand div{display:flex;align-items:center;gap:13px;padding:13px 0;font-weight:700}
+.cand div+div{border-top:1px solid #EADDD3}
+.cand span{flex:1;line-height:1.3}
+.cand em{font-style:normal;font-weight:800;font-size:.9375rem;color:var(--ink);background:#FFC933;border-radius:17px;padding:5px 13px}
+.how .store{background:#fff;color:var(--ink);margin:55px auto 0;max-width:348px}
+.how .under{color:#fff}
 
 /* Confiance */
-.trust { background: var(--dark); color: #fff; }
-.trust .intro { color: #bbb; }
-.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.trust-item { background: #262626; border: 1px solid #333; border-radius: var(--radius); padding: 26px; }
-.trust-item .ico { font-size: 30px; margin-bottom: 14px; }
-.trust-item h3 { font-size: 19px; margin-bottom: 8px; }
-.trust-item p { color: #bbb; font-size: 15.5px; }
+.conf{background:#fff}
+.conf .big{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:21px;margin-bottom:34px}
+.conf dl{margin-top:21px;display:grid;gap:21px}
+dt{font-weight:800;font-size:1.1875rem;line-height:1.35}
+dd{color:var(--soft);margin-top:3px}
+.res{margin-top:34px;border-radius:21px;background:var(--peach)}
+.res p{padding:21px;font-weight:700;line-height:1.45}
 
-/* Restaurateurs */
-.resto { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-.badge-partner {
-  display: inline-block; background: var(--purple); color: #fff; font-weight: 800;
-  padding: 6px 14px; border-radius: 999px; font-size: 13px; margin-bottom: 14px;
-  border: 2px solid var(--dark);
+/* Questions */
+.q{margin-top:13px}
+details{border-bottom:1px solid #EADDD3}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:21px;min-height:55px;padding:13px 0;font-weight:800;font-size:1.125rem;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:9px;height:9px;border:solid var(--orange-ink);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin:-5px 5px 0 0}
+details[open] summary:after{transform:rotate(225deg);margin-top:5px}
+details p{color:var(--soft);padding:0 34px 21px 0}
+
+.fin{background:var(--orange);text-align:center;padding:55px 0 0}
+.fin h2 img{width:min(300px,80%);height:auto;margin:0 auto}
+.fin .lance{max-width:348px;margin:21px auto 0;font-weight:700;font-size:1.1875rem;line-height:1.4}
+.fin .store{margin:21px auto 0;max-width:348px}
+.fin .plat{width:100%;height:233px;object-fit:cover;margin-top:34px}
+footer{padding:34px 0 55px;font-size:.9375rem}
+footer p+p{margin-top:8px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 21px;margin:13px 0}
+footer nav a{display:inline-block;padding:10px 0}
+footer p a{display:inline-block;padding:5px 0}
+.soft{color:var(--soft)}
+
+/* Mouvements : posés par le script seulement, sinon tout est déjà visible */
+.att{opacity:0;transform:translateY(21px)}
+.vu{transition:opacity .4s ease-out,transform .4s ease-out}
+@keyframes pose{from{transform:scale(1.05)}}
+.hero .im>picture img{animation:pose .9s ease-out}
+
+@media(min-width:900px){
+  h1{font-size:4rem;line-height:1}
+  h2{font-size:2.625rem}
+  section{padding:89px 0}
+  .hero{display:grid;grid-template-columns:1fr 1.3fr;min-height:610px}
+  .hero .tx{order:-1;align-self:center;justify-self:end;width:100%;max-width:520px;padding:55px 55px 55px 21px}
+  .hero .im img{height:100%;aspect-ratio:auto;object-position:8% 50%}
+  .hero .im>picture{position:absolute;inset:0}
+  .hero .logo img{height:34px}
+  .hero .lead{font-size:1.4375rem;margin:13px 0 34px}
+  .hero .store{max-width:340px}
+  .under{text-align:left}
+  .fin .under,.how .under{text-align:center}
+  .app .wrap{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"t p" "l p";column-gap:55px;text-align:left}
+  .app .t{grid-area:t;align-self:end}.app .l{grid-area:l}
+  .app .p{grid-area:p;display:flex;align-items:center;justify-content:center;gap:34px}
+  .app .in{font-size:1.1875rem}
+  .tel{width:314px;margin:0;flex:none}
+  .leg{font-size:1.4375rem;margin-top:34px}
+  .pts{justify-content:flex-start;margin-left:-13px}
+  .app .ex{text-align:left}
+  .fl{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#fff;cursor:pointer;transition:opacity .2s ease-out}
+  .fl:before{content:"";width:10px;height:10px;border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:translateX(2px) rotate(45deg)}
+  .fl.d:before{transform:translateX(-2px) rotate(225deg)}
+  .fl:disabled{opacity:.35;cursor:default}
+  /* Grand écran : les deux tickets sont visibles ensemble, rien à faire glisser */
+  .seg{display:none}
+  .rail{margin:0;padding:34px 0;gap:34px;overflow:visible}
+  .sl{flex:1 1 0;min-width:0}
+  .tk{margin:-89px 21px 0}
+  .how ol{grid-template-columns:repeat(3,1fr);gap:34px;margin-top:55px}
+  .how li{display:flex;flex-direction:column}
+  .cand{aspect-ratio:1.4;display:flex;flex-direction:column;justify-content:center}
+  .conf .g{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+  .conf .big{margin:0}
+  .conf dl{margin-top:34px}
+  #faq .wrap{max-width:762px}
+  .fin{padding-top:89px}
+  .fin h2 img{width:400px}
+  .fin .plat{height:377px;margin-top:55px}
 }
-.resto ul { list-style: none; display: grid; gap: 14px; margin: 24px 0 30px; }
-.resto li { display: flex; gap: 12px; color: var(--text-2); }
-.resto li strong { color: var(--text); }
-.resto .card { background: var(--orange-bg); }
-.resto .card .big { font-size: 46px; margin-bottom: 10px; }
-.resto .card h3 { font-size: 22px; margin-bottom: 8px; }
-.resto .card p { color: var(--text-2); }
-
-/* FAQ */
-.faq { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
-details { background: var(--surface); border: 2px solid var(--dark); border-radius: 18px; padding: 0 24px; }
-summary {
-  cursor: pointer; list-style: none; font-weight: 700; font-size: 17px;
-  padding: 20px 30px 20px 0; position: relative;
-}
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; position: absolute; right: 0; top: 16px; font-size: 26px; color: var(--orange); font-weight: 400; }
-details[open] summary::after { content: "–"; }
-details p { color: var(--text-2); padding-bottom: 22px; }
-
-/* Qui est derriere */
-.derriere {
-  padding: 100px 0;
-  background: linear-gradient(rgba(26, 26, 26, 0.45), rgba(26, 26, 26, 0.45)), url('images/table.jpg') center / cover;
-}
-.derriere .card { max-width: 780px; margin: 0 auto; background: var(--orange-bg); }
-.derriere .texte { font-size: 18px; margin-bottom: 14px; }
-.derriere .contact { color: var(--text-2); }
-.derriere .contact a { color: var(--orange-dark); font-weight: 700; }
-
-/* Conseils premier repas */
-.trust-bas { max-width: 720px; margin: 50px auto 0; }
-.conseils { display: grid; grid-template-columns: 240px 1fr; align-items: center; background: #262626; border: 1px solid #333; border-left: 4px solid var(--orange); border-radius: var(--radius); overflow: hidden; }
-.conseils img { width: 100%; height: 300px; object-fit: cover; object-position: center 40%; display: block; }
-.conseils p { padding: 28px 34px; font-size: 21px; font-weight: 700; line-height: 1.45; color: #fff; }
-
-/* Appel final */
-.cta-final {
-  background: linear-gradient(rgba(232, 85, 10, 0.82), rgba(255, 107, 53, 0.72)), url('images/repas-3.jpg') center 30% / cover;
-  color: #fff; text-align: center; padding: 120px 0;
-}
-.cta-final h2 { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25); }
-.cta-final h2 { margin-bottom: 12px; }
-.cta-final p { font-size: 18px; opacity: .95; margin-bottom: 30px; }
-.cta-final .stores { justify-content: center; }
-
-/* Pied de page */
-footer { background: var(--dark); color: #aaa; padding: 50px 0 40px; font-size: 15px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; align-items: flex-start; }
-footer .logo { color: #fff; margin-bottom: 10px; }
-footer nav { display: flex; flex-wrap: wrap; gap: 14px 26px; }
-footer a { text-decoration: none; }
-footer a:hover { color: #fff; }
-footer .copy { width: 100%; border-top: 1px solid #333; padding-top: 22px; font-size: 13px; }
-
-/* ─── Telephone ─── */
-@media (max-width: 860px) {
-  .nav-links a:not(.btn) { display: none; }
-  .hero-img {
-    width: 100%; bottom: auto; height: 340px; background-position: center 35%;
-    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-  }
-  .hero .wrap { grid-template-columns: 1fr; text-align: center; padding-top: 330px; min-height: 0; }
-  .hero p.lead { margin-left: auto; margin-right: auto; }
-  .stores { justify-content: center; }
-  .hero .note { padding-bottom: 36px; }
-  .chip { font-size: 13px; padding: 6px 11px; }
-  section { padding: 64px 0; }
-  .steps, .duo, .trust-grid, .resto { grid-template-columns: 1fr; }
-  .conseils { grid-template-columns: 120px 1fr; }
-  .conseils img { height: 100%; min-height: 170px; }
-  .conseils p { padding: 18px 20px; font-size: 17px; }
-  .fonctions-grid { grid-template-columns: 1fr; gap: 40px; }
-  .fonctions-liste { grid-template-columns: 1fr; }
-  .fonctions-phone { order: -1; }
-  .app-phone.app-phone-grand { width: 200px; }
-  .probleme-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-  .resto { gap: 30px; }
-  .gallery img { width: 210px; }
-}
-@media (max-width: 420px) {
-  .store { min-width: 0; width: 100%; justify-content: center; }
-}
+@media(max-width:359px){h1{font-size:2rem}.body{padding-right:13px}.store{gap:8px;padding:8px 13px;font-size:1rem}.tk{margin-left:0;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="#"><img src="images/icon.png" alt=""> FoodFriends</a>
-    <nav class="nav-links">
-      <a href="#comment">Comment ça marche</a>
-      <a href="#confiance">Confiance</a>
-      <a href="#restaurateurs">Restaurateurs</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-orange" href="#telecharger">Télécharger</a>
-    </nav>
+<main>
+<header class="hero">
+  <div class="im"><a class="logo" href="#"><img src="images/icon.png" alt="" width="34" height="34">FoodFriends</a>
+    <picture><source media="(min-width:900px)" srcset="images/pizza-a-deux-large.jpg"><img src="images/pizza-a-deux.jpg" width="975" height="722" alt="Un homme sourit en tendant une part de pizza à la personne en face de lui"></picture></div>
+  <div class="tx">
+    <h1>Fini de manger solo.</h1>
+    <p class="lead">Trouve quelqu'un avec qui manger au resto.</p>
+    <a class="store" id="telecharger" href="https://apps.apple.com/fr/app/id6761826400"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>Télécharger sur l'App Store</a>
+    <p class="under">Bientôt sur Google Play. Gratuit pendant le lancement, à Paris et alentours, dès 18 ans.</p>
   </div>
 </header>
 
-<!-- Haut de page -->
-<div class="hero">
-  <div class="hero-img" role="img" aria-label="Un homme et une femme partagent une pizza dans un café"></div>
-  <div class="wrap">
-    <div>
-      <h1>Fini de manger solo.</h1>
-      <p class="lead">FoodFriends te fait rencontrer quelqu'un de nouveau près de chez toi, autour d'un bon repas. Et c'est toi qui choisis avec qui. Tu invites, tu te fais inviter, ou chacun paie sa part.</p>
-      <p class="chute script">Une amitié, un contact pro, une belle discussion.</p>
-      <div class="stores" id="telecharger">
-        <a class="store" href="https://apps.apple.com/fr/app/id6761826400" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>
-          <span><small>Télécharger sur l'</small><strong>App Store</strong></span>
-        </a>
-        <span class="store soon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.36-.2-.6-.6-.6-1.1V2.9c0-.5.24-.9.6-1.1zm11 11.4 2.5 2.6-11.3 6.5 8.8-9.1zm3.7-3.1 2.8 1.6c.8.5.8 1.6 0 2.1l-2.8 1.6-2.8-2.9 2.8-2.4zM5.8 1.7l11.3 6.5-2.5 2.6-8.8-9.1z"/></svg>
-          <span><small>Bientôt sur</small><strong>Google Play</strong></span>
-        </span>
-      </div>
-      <p class="note">Gratuit · Paris et alentours pour commencer</p>
-    </div>
+<section class="app"><div class="wrap">
+  <div class="t"><h2>Voilà à quoi ça ressemble</h2><p class="in">Fais défiler les écrans.</p></div>
+  <div class="p">
+    <button class="fl g" type="button" aria-label="Écran précédent" disabled></button>
+    <div class="tel"><div class="ecr" id="ecr" tabindex="0" role="group" aria-label="Quatre écrans de l'appli">
+      <img src="images/ecran-feed.webp" width="780" height="1688" data-l="Trouve un repas près de chez toi" alt="Les invitations proches, un taco offert par Hugo samedi et un ramen partagé avec Samir lundi">
+      <img src="images/ecran-creer.webp" width="780" height="1688" loading="lazy" data-l="Ou propose le tien" alt="La page pour créer une invitation, avec le type, le restaurant, le jour et l'heure">
+      <img src="images/ecran-profil.webp" width="780" height="1688" loading="lazy" data-l="Regarde avec qui tu manges" alt="Le profil d'Inès L., 27 ans, libraire à Paris, notée 4,7 sur 5">
+      <img src="images/ecran-chat.webp" width="780" height="1688" loading="lazy" data-l="Écrivez-vous avant le repas" alt="Une conversation avec Inès, ils se donnent rendez-vous à 13h devant le resto">
+    </div></div>
+    <button class="fl d" type="button" aria-label="Écran suivant"></button>
   </div>
-</div>
+  <div class="l"><p class="leg" id="leg" aria-live="polite">Trouve un repas près de chez toi</p><div class="pts"><button type="button" data-i="0" aria-label="Écran 1, Trouve un repas près de chez toi" aria-current="true"></button><button type="button" data-i="1" aria-label="Écran 2, Ou propose le tien"></button><button type="button" data-i="2" aria-label="Écran 3, Regarde avec qui tu manges"></button><button type="button" data-i="3" aria-label="Écran 4, Écrivez-vous avant le repas"></button></div><p class="ex">Écrans d'exemple</p></div>
+</div></section>
 
-<!-- Le probleme -->
-<section class="probleme">
-  <div class="wrap probleme-grid">
-    <div class="probleme-visual">
-      <img src="images/seul.jpg" alt="Une femme seule à la terrasse d'un café regarde son téléphone" loading="lazy">
-      <span class="chip chip-e">🔔 Nouvelle invitation près de toi</span>
-    </div>
-    <div>
-      <p class="question">Tu as envie de tester ce nouveau resto, mais personne n'est dispo ?</p>
-      <p class="question">Tu manges souvent en solo ?</p>
-      <p class="question">Tu aimerais rencontrer du monde, simplement, autour d'une bonne table ?</p>
-      <p class="reponse">FoodFriends est fait pour toi.</p>
-    </div>
+<section class="deuxt"><div class="wrap">
+  <h2>Tu invites, ou on partage&nbsp;?</h2>
+  <p class="in">C'est écrit sur le ticket avant de venir.</p>
+  <div class="seg" role="group" aria-label="Voir les deux sortes de tickets">
+    <button type="button" data-i="0" aria-pressed="true">J'invite</button>
+    <button type="button" data-i="1" aria-pressed="false">On partage</button>
   </div>
-</section>
-
-<!-- Comment ca marche -->
-<section id="comment">
-  <div class="wrap">
-    <div class="center">
-      <div class="kicker">Comment ça marche</div>
-      <h2>Trois étapes, et à table</h2>
-      <p class="intro">Pas besoin de swiper pendant des heures. On part d'une envie concrète. Un resto, une heure, une personne.</p>
-    </div>
-    <div class="steps">
-      <div class="card step">
-        <div class="step-visual">
-          <img class="step-photo" src="images/etape-1.jpg" alt="Un homme sourit en regardant son téléphone dans un café" loading="lazy">
-          <div class="app-phone"><img src="images/ecran-fil.jpg" alt="Le fil des invitations dans l'appli FoodFriends" loading="lazy"></div>
-        </div>
-        <div class="num">1</div>
-        <h3>Publie ou parcours</h3>
-        <p>Propose un repas (restaurant, heure, budget) ou parcours les invitations près de chez toi, sur la liste ou sur la carte.</p>
-      </div>
-      <div class="card step">
-        <img class="step-photo" src="images/etape-2.jpg" alt="Une jeune femme sourit en regardant son téléphone" loading="lazy">
-        <div class="num">2</div>
-        <h3>Choisis ton convive</h3>
-        <p>Les personnes intéressées se proposent. Tu vois leur profil, leurs avis et leur score de fiabilité, et tu choisis.</p>
-      </div>
-      <div class="card step">
-        <img class="step-photo" src="images/etape-3.jpg" alt="Une femme arrive en souriant à la table où on l'attend" loading="lazy">
-        <div class="num">3</div>
-        <h3>Retrouvez-vous au resto</h3>
-        <p>Vous confirmez votre présence sur place, vous profitez du repas, puis chacun laisse un avis sur l'autre.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Inviter ou partager -->
-<section class="formules">
-  <div class="wrap">
-    <div class="center">
-      <div class="kicker">Deux formules</div>
-      <h2>Tu invites, ou on partage ?</h2>
-      <p class="intro">Tu choisis la formule au moment de publier. Tout le monde sait à quoi s'attendre avant de venir.</p>
-    </div>
-    <div class="duo">
-      <div class="card formule invite">
-        <div class="band">🎁 C'est moi qui invite</div>
-        <img class="formule-photo" src="images/invite.jpg" alt="Un homme règle l'addition au serveur, son invitée à table" loading="lazy">
+  <div class="rail" id="rail" tabindex="0" role="group" aria-label="Deux exemples de tickets">
+    <article class="sl invite">
+      <img src="images/invite.jpg" width="860" height="510" loading="lazy" alt="Un homme règle l'addition au serveur, son invitée est assise en face de lui">
+      <div class="tk"><svg aria-hidden="true"></svg>
+        <div class="band"><span>J'INVITE</span></div>
         <div class="body">
-          <h3>L'hôte paie l'addition</h3>
-          <p>Tu as envie de faire découvrir une adresse et de rencontrer quelqu'un ? Tu invites, avec un budget maximum annoncé.</p>
-          <ul>
-            <li>Budget clair dès le départ</li>
-            <li>Resto gardé secret jusqu'au match, si tu veux</li>
-            <li>Tu choisis ton convive</li>
-          </ul>
+          <div class="rh"><h3>Pizzeria Bella</h3><span class="ico" aria-hidden="true"></span></div>
+          <p class="pay">Repas offert par Hugo</p>
+          <p class="when">Samedi à 20h</p>
+          <div class="who"><img class="av" src="images/visage-hugo.webp" width="44" height="44" loading="lazy" alt=""><span><b>Hugo M.</b><small>29 ans</small></span></div>
+          <p class="mot">«&nbsp;J'ai envie de tester ce resto, qui vient&nbsp;?&nbsp;»</p>
         </div>
       </div>
-      <div class="card formule split">
-        <div class="band">🤝 On partage l'addition</div>
-        <img class="formule-photo" src="images/partage.jpg" alt="Deux amies sortent chacune leur carte pour payer" loading="lazy">
+    </article>
+    <article class="sl split">
+      <img src="images/partage.jpg" width="900" height="700" loading="lazy" alt="Deux femmes déjeunent face à face en terrasse">
+      <div class="tk"><svg aria-hidden="true"></svg>
+        <div class="band"><span>ON PARTAGE</span></div>
         <div class="body">
-          <h3>Chacun paie sa part</h3>
-          <p>Envie de partager ton prochain repas ? Propose-le, chacun règle ce qu'il a pris.</p>
-          <ul>
-            <li>Brunch, déjeuner ou dîner, à toi de voir</li>
-            <li>Aucune gêne au moment de payer</li>
-            <li>Ouvert à tous, ou à tes amis seulement</li>
-          </ul>
+          <div class="rh"><h3>Le Comptoir</h3><span class="ico" aria-hidden="true"></span></div>
+          <p class="pay">Chacun paie sa part</p>
+          <p class="when">Dimanche à 13h</p>
+          <div class="who"><img class="av" src="images/visage-ines.webp" width="44" height="44" loading="lazy" alt=""><span><b>Inès L.</b><small>27 ans</small></span></div>
+          <p class="mot">«&nbsp;Un bon burger et on discute, ça te dit&nbsp;?&nbsp;»</p>
         </div>
       </div>
-    </div>
+    </article>
   </div>
-</section>
+  <p class="ex">Exemples d'invitations dans l'appli</p>
+</div></section>
 
-<!-- Tout est dans l'appli -->
-<section class="fonctions" id="appli">
+<section class="how" id="comment"><div class="wrap">
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li><img class="rv" src="images/seul.jpg" width="900" height="700" loading="lazy" alt="Une femme seule au café regarde son téléphone">
+      <h3><span class="n" aria-hidden="true">1</span>Publie un repas ou rejoins-en un</h3><p>Tu choisis le resto, le jour et l'heure. Ou tu postules à une invitation près de chez toi.</p></li>
+    <li><div class="cand rv" role="img" aria-label="Exemple, trois personnes veulent venir et l'hôte en accepte une">
+        <div><img class="av" src="images/visage-sarah.webp" width="44" height="44" loading="lazy" alt=""><span>Sarah K.</span></div>
+        <div><img class="av" src="images/visage-samir.webp" width="44" height="44" loading="lazy" alt=""><span>Samir K.</span><em>Accepté</em></div>
+        <div><img class="av" src="images/visage-lea.webp" width="44" height="44" loading="lazy" alt=""><span>Léa D.</span></div></div>
+      <h3><span class="n" aria-hidden="true">2</span>L'hôte choisit son convive</h3><p>Il regarde les profils et les notes, puis il en accepte un. Vous pouvez alors vous écrire.</p></li>
+    <li><img class="rv" src="images/arrivee.jpg" width="700" height="520" loading="lazy" alt="Une femme arrive en souriant à la table où on l'attend">
+      <h3><span class="n" aria-hidden="true">3</span>Retrouvez-vous au resto</h3><p>Chacun confirme sa présence sur place. Bon appétit, et après le repas vous vous laissez un avis.</p></li>
+  </ol>
+  <a class="store" href="https://apps.apple.com/fr/app/id6761826400"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>Télécharger sur l'App Store</a>
+  <p class="under">Bientôt sur Google Play</p>
+</div></section>
+
+<section class="conf" id="confiance"><div class="wrap g">
+  <img class="big rv" src="images/terrasse.jpg" width="1200" height="800" loading="lazy" alt="Une femme voilée sourit à l'homme assis à table avec elle, en terrasse">
+  <div>
+    <h2>Savoir avec qui tu manges</h2>
+    <dl>
+      <div><dt>Toujours dans un resto</dt><dd>Chaque repas se passe dans un restaurant. Tu sais lequel avant de venir.</dd></div>
+      <div><dt>La présence se vérifie au resto</dt><dd>Une fois sur place, chacun confirme avec la position de son téléphone.</dd></div>
+      <div><dt>Chacun a une note sur 5</dt><dd>Elle vient des avis reçus après les repas. Annuler ou ne pas venir la fait baisser.</dd></div>
+      <div><dt>Bloquer ou signaler, à tout moment</dt><dd>Et ton nom de famille ne s'affiche jamais en entier, seulement son initiale.</dd></div>
+    </dl>
+    <div class="res"><p>Écoute ton ressenti. En cas de malaise, pars et signale la personne dans l'appli.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Tu te demandes peut-être</h2>
+  <div class="q">
+    <details><summary>C'est gratuit&nbsp;?</summary><p>Oui, l'appli est gratuite pendant que la communauté se forme. Au restaurant, tu paies ta part, ou seulement tes extras si on t'invite. Ensuite, FoodFriends passera sur abonnement. On te préviendra au moins 3 semaines avant, tu auras le temps de choisir.</p></details>
+    <details><summary>Qui paie l'addition&nbsp;?</summary><p>C'est écrit sur chaque ticket. «&nbsp;J'invite&nbsp;», l'hôte paie le repas dans la limite de son budget. «&nbsp;On partage&nbsp;», chacun paie sa part. Tout se règle au restaurant, rien ne passe par l'appli.</p></details>
+    <details><summary>Et si l'autre ne vient pas&nbsp;?</summary><p>Confirme ta présence sur place, puis signale son absence dans l'appli. Sa note baisse, et à la troisième absence son compte est suspendu. On peut toujours contester une erreur.</p></details>
+    <details><summary>C'est une appli de rencontre&nbsp;?</summary><p>D'abord, c'est une appli pour partager un bon repas avec quelqu'un de nouveau. Une belle discussion, un nouvel ami, un contact pro, ou plus si affinités. Accepter une invitation, c'est partager un repas. Rien de plus n'est attendu de toi.</p></details>
+    <details><summary>Dans quelles villes&nbsp;?</summary><p>On démarre à Paris et alentours. FoodFriends vient de se lancer, alors les invitations sont encore rares. Le mieux pour lancer le mouvement, c'est de publier la tienne.</p></details>
+  </div>
+</div></section>
+
+<section class="fin">
   <div class="wrap">
-    <div class="center">
-      <div class="kicker">Tout est dans l'appli</div>
-      <h2>Du premier message au dernier avis</h2>
-      <p class="intro">Tout ce qu'il faut pour se retrouver, se faire confiance et garder le contact.</p>
-    </div>
-    <div class="fonctions-grid">
-      <div class="fonctions-liste">
-        <div class="fonction"><span class="ico">💬</span><div><h3>Messagerie</h3><p>Dès le match, discute avec ton convive pour caler les derniers détails.</p></div></div>
-        <div class="fonction"><span class="ico">🗺️</span><div><h3>Map</h3><p>Repère d'un coup d'œil les invitations autour de toi, resto par resto.</p></div></div>
-        <div class="fonction"><span class="ico">✨</span><div><h3>Découvrir</h3><p>Trouve des restos près de chez toi et de nouveaux profils.</p></div></div>
-        <div class="fonction"><span class="ico">👥</span><div><h3>Amis</h3><p>Si le courant est passé, garde le contact avec ton convive, et réserve certaines invitations à tes amis.</p></div></div>
-        <div class="fonction"><span class="ico">⭐</span><div><h3>Avis</h3><p>Note ton repas, ton convive et le resto, pour une communauté de confiance.</p></div></div>
-        <div class="fonction"><span class="ico">🔔</span><div><h3>Notifications</h3><p>Sois prévenu quand quelqu'un répond à ton invitation, ou quand c'est un match.</p></div></div>
-      </div>
-      <div class="fonctions-phone">
-        <div class="app-phone app-phone-grand"><img src="images/ecran-messages.jpg" alt="Une conversation entre deux convives dans l'appli FoodFriends" loading="lazy"></div>
-      </div>
-    </div>
+    <h2><img src="images/et-toi.png" alt="Et toi, tu veux manger où ?" loading="lazy"></h2>
+    <p class="lance">On vient de se lancer à Paris. Publie ton invitation, sois parmi les premiers.</p>
+    <a class="store" href="https://apps.apple.com/fr/app/id6761826400"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>Télécharger sur l'App Store</a>
+    <p class="under">Bientôt sur Google Play</p>
   </div>
+  <img class="plat" src="images/plat.jpg" width="1000" height="580" loading="lazy" alt="Des plats à partager sur une grande table en bois">
 </section>
+</main>
 
-<!-- Captures -->
-<section>
-  <div class="wrap">
-    <div class="center">
-      <div class="kicker">Aperçu</div>
-      <h2>Découvre l'appli</h2>
-      <p class="intro">Fais défiler pour voir les écrans principaux.</p>
-    </div>
-    <div class="gallery">
-      <img src="images/01-fil.jpg" alt="Le fil des invitations près de chez toi" loading="lazy">
-      <img src="images/04-creation.jpg" alt="Proposer un repas en une minute" loading="lazy">
-      <img src="images/02-invitation.jpg" alt="Le détail d'une invitation : l'hôte, le plan, le lieu" loading="lazy">
-      <img src="images/08-partage.jpg" alt="Une invitation « On partage » : chacun paie sa part" loading="lazy">
-      <img src="images/03-anonyme.jpg" alt="Un hôte anonyme jusqu'au repas confirmé" loading="lazy">
-      <img src="images/05-repas.jpg" alt="Le repas confirmé : le plan, l'adresse et de quoi parler" loading="lazy">
-      <img src="images/06-candidatures.jpg" alt="Le suivi de tes repas et candidatures" loading="lazy">
-      <img src="images/07-messages.jpg" alt="La messagerie privée avec ton convive" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- Confiance -->
-<section class="trust" id="confiance">
-  <div class="wrap">
-    <div class="center">
-      <div class="kicker">Confiance et sécurité</div>
-      <h2>Une nouvelle rencontre,<br>avec de vrais <span style="white-space:nowrap">garde-fous</span>.</h2>
-      <p class="intro">Tout est pensé pour que tu saches avec qui tu manges, et pour que chacun vienne vraiment.</p>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-item">
-        <div class="ico">⭐</div>
-        <h3>Score de fiabilité</h3>
-        <p>Chaque repas honoré fait monter le score. Une absence ou une annulation de dernière minute le fait baisser.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico">📍</div>
-        <h3>Présence confirmée sur place</h3>
-        <p>Une fois au restaurant, chacun confirme sa présence grâce à sa position. Celui qui ne vient pas perd des points de fiabilité, et l'autre peut le signaler absent.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico">🔒</div>
-        <h3>Avis à l'aveugle</h3>
-        <p>Tu ne vois pas l'avis de l'autre avant d'avoir donné le tien. Les avis restent donc honnêtes.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico">🕶️</div>
-        <h3>Mode anonyme</h3>
-        <p>Tu peux cacher ton profil et même le restaurant jusqu'au match. Seul ton convive voit ton profil complet.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico">👤</div>
-        <h3>Prénom et initiale seulement</h3>
-        <p>Ton nom complet n'est jamais affiché. Tu choisis ce que les autres voient de ton profil.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico">🚫</div>
-        <h3>Bloquer et signaler</h3>
-        <p>Un comportement déplacé ? Bloque la personne en un geste et signale-la. Ton signalement nous est transmis directement.</p>
-      </div>
-    </div>
-    <div class="trust-bas">
-    <div class="conseils">
-      <img src="images/ressenti.jpg" alt="Une femme de dos s'éloigne de la terrasse d'un bistrot parisien" loading="lazy">
-      <p>Écoute ton ressenti. En cas de malaise, pars et signale la personne dans l'appli.</p>
-    </div>
-    </div>
-  </div>
-</section>
-
-<!-- Restaurateurs -->
-<section id="restaurateurs">
-  <div class="wrap resto">
-    <div>
-      <div class="kicker">Restaurateurs</div>
-      <h2>Ton restaurant, choisi par des gens qui ont envie de sortir</h2>
-      <p class="intro" style="margin-bottom:0">Sur FoodFriends, chaque match amène deux personnes à ta table. Prends la main sur ta fiche.</p>
-      <ul>
-        <li>🏷️ <span><strong>Revendique ta fiche</strong> depuis l'appli et gère tes infos, tes photos et ton menu.</span></li>
-        <li>💬 <span><strong>Réponds aux avis</strong> laissés par les clients venus avec FoodFriends.</span></li>
-        <li>💜 <span><strong>Deviens partenaire</strong> pour que ton restaurant soit mis en avant dans l'appli, avec son badge violet « Partenaire ».</span></li>
-      </ul>
-      <a class="btn btn-orange" href="mailto:contact@foodfriends.app?subject=Restaurant%20partenaire">Nous contacter</a>
-    </div>
-    <div class="card resto-card">
-      <div class="resto-visual">
-        <img src="images/restaurateur.jpg" alt="Une restauratrice souriante accueille ses clients" loading="lazy">
-        <span class="badge-partner">Partenaire</span>
-      </div>
-      <h3>Deux couverts, à chaque match</h3>
-      <p>Chaque invitation fixe un restaurant et une heure, et les deux personnes confirment leur présence une fois sur place.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="center">
-      <div class="kicker">Questions fréquentes</div>
-      <h2>Tu te demandes peut-être…</h2>
-      <p class="intro">&nbsp;</p>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>FoodFriends, c'est une appli de rencontre ?</summary>
-        <p>D'abord, c'est une appli pour partager un bon repas avec quelqu'un de nouveau. Ensuite, tout est possible. Une belle discussion, un nouvel ami, une opportunité pro… ou plus si affinités. Si le courant passe, tu peux ajouter la personne en ami et la revoir.</p>
-      </details>
-      <details>
-        <summary>Est-ce que c'est gratuit ?</summary>
-        <p>Oui, l'appli est gratuite. Tu paies seulement ton repas au restaurant, ou rien du tout si quelqu'un t'invite.</p>
-      </details>
-      <details>
-        <summary>Qui paie l'addition ?</summary>
-        <p>C'est écrit sur chaque invitation. Avec « C'est moi qui invite », l'hôte paie jusqu'au budget annoncé. Avec « On partage », chacun paie sa part.</p>
-      </details>
-      <details>
-        <summary>Et si l'autre personne ne vient pas ?</summary>
-        <p>Tu peux la signaler absente depuis l'appli. Son score de fiabilité baisse, et ça se voit sur son profil pour les prochains repas.</p>
-      </details>
-      <details>
-        <summary>Je peux choisir avec qui je mange ?</summary>
-        <p>Oui. Quand tu publies une invitation, c'est toi qui choisis parmi les personnes intéressées. Tu peux aussi réserver l'invitation à tes amis, ou à un genre précis.</p>
-      </details>
-      <details>
-        <summary>Dans quelles villes ?</summary>
-        <p>On démarre à Paris et dans les alentours. FoodFriends vient de se lancer, alors les invitations seront encore rares au début, même à Paris. Le meilleur moyen de lancer le mouvement ? Publie la tienne, où que tu sois. Plus on est nombreux à le faire, plus il y a de tables à rejoindre.</p>
-      </details>
-      <details>
-        <summary>Il faut quel âge ?</summary>
-        <p>FoodFriends est réservé aux personnes majeures (18 ans et plus).</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- Qui est derriere -->
-<section class="derriere">
-  <div class="wrap">
-    <div class="card center">
-      <div class="kicker">Qui est derrière FoodFriends ?</div>
-      <p class="texte">FoodFriends est un projet indépendant, né à Paris, imaginé et construit par un passionné de bonnes tables. L'idée est simple. Un bon repas est encore meilleur quand on le partage.</p>
-      <p class="contact">Une question, une idée ? <a href="mailto:contact@foodfriends.app">contact@foodfriends.app</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- Appel final -->
-<section class="cta-final">
-  <div class="wrap">
-    <h2>Ton prochain repas commence ici</h2>
-    <p>Télécharge FoodFriends et publie ta première invitation.</p>
-    <div class="stores">
-      <a class="store" href="https://apps.apple.com/fr/app/id6761826400" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>
-        <span><small>Télécharger sur l'</small><strong>App Store</strong></span>
-      </a>
-      <span class="store soon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.36-.2-.6-.6-.6-1.1V2.9c0-.5.24-.9.6-1.1zm11 11.4 2.5 2.6-11.3 6.5 8.8-9.1zm3.7-3.1 2.8 1.6c.8.5.8 1.6 0 2.1l-2.8 1.6-2.8-2.9 2.8-2.4zM5.8 1.7l11.3 6.5-2.5 2.6-8.8-9.1z"/></svg>
-        <span><small>Bientôt sur</small><strong>Google Play</strong></span>
-      </span>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <a class="logo" href="#"><img src="images/icon.png" alt=""> FoodFriends</a>
-      <div>Partage un repas avec quelqu'un de nouveau.</div>
-    </div>
-    <nav>
-      <a href="mailto:contact@foodfriends.app">contact@foodfriends.app</a>
-      <a href="https://confirm.foodfriends.app/support.html">Assistance</a>
-      <a href="https://confirm.foodfriends.app/cgu.html">Conditions d'utilisation</a>
-      <a href="https://confirm.foodfriends.app/privacy.html">Confidentialité</a>
-      <a href="https://confirm.foodfriends.app/delete-account.html">Supprimer mon compte</a>
-      <a href="https://confirm.foodfriends.app/child-safety.html">Sécurité des enfants</a>
-      <a href="mentions-legales.html">Mentions légales</a>
-    </nav>
-    <div class="copy">© 2026 FoodFriends · Fait à Paris avec appétit</div>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <p id="restaurateurs"><b>Tu tiens un restaurant&nbsp;?</b> Revendique ta fiche depuis l'appli, ou <a href="mailto:contact@foodfriends.app?subject=Restaurant%20partenaire">écris-nous</a>.</p>
+  <p><b>Une question&nbsp;?</b> <a href="mailto:contact@foodfriends.app">contact@foodfriends.app</a></p>
+  <nav aria-label="Pages légales">
+    <a href="https://confirm.foodfriends.app/support.html">Assistance</a>
+    <a href="https://confirm.foodfriends.app/cgu.html">Conditions d'utilisation</a>
+    <a href="https://confirm.foodfriends.app/privacy.html">Confidentialité</a>
+    <a href="https://confirm.foodfriends.app/delete-account.html">Supprimer mon compte</a>
+    <a href="https://confirm.foodfriends.app/child-safety.html">Sécurité des enfants</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </nav>
+  <p class="soft">Un projet indépendant, né à Paris. ©&nbsp;2026&nbsp;FoodFriends</p>
+</div></footer>
 
 <script>
-// « Telecharger » remonte en haut de page : boutons en bas de l'ecran, titre visible au-dessus
-document.querySelector('.nav a[href="#telecharger"]').addEventListener('click', function (e) {
-  e.preventDefault();
-  document.getElementById('telecharger').scrollIntoView({ block: 'end' });
-});
+(function(){
+  // Même forme que le ticket de l'appli (components/TicketShell.tsx)
+  var B=65,R=16,N=11,F=4,DX=Math.sqrt((N+F)*(N+F)-F*F),PX=DX*N/(N+F),PY=F*N/(N+F);
+  function top(){return 'H'+(B-DX)+' A4,4 0 0 1 '+(B-PX)+','+PY+' A11,11 0 0 0 '+(B+PX)+','+PY+' A4,4 0 0 1 '+(B+DX)+',0'}
+  function whole(w,h){return 'M16,0 '+top()+' H'+(w-R)+' A16,16 0 0 1 '+w+',16 V'+(h-R)+' A16,16 0 0 1 '+(w-R)+','+h+' H'+(B+DX)+' A4,4 0 0 1 '+(B+PX)+','+(h-PY)+' A11,11 0 0 0 '+(B-PX)+','+(h-PY)+' A4,4 0 0 1 '+(B-DX)+','+h+' H16 A16,16 0 0 1 0,'+(h-R)+' V16 A16,16 0 0 1 16,0 Z'}
+  function band(h){return 'M16,0 H'+(B-DX)+' A4,4 0 0 1 '+(B-PX)+','+PY+' A11,11 0 0 0 65,11 V'+(h-N)+' A11,11 0 0 0 '+(B-PX)+','+(h-PY)+' A4,4 0 0 1 '+(B-DX)+','+h+' H16 A16,16 0 0 1 0,'+(h-R)+' V16 A16,16 0 0 1 16,0 Z'}
+  document.querySelectorAll('.tk').forEach(function(tk){
+    var svg=tk.querySelector('svg'),last='';
+    function draw(){
+      var w=tk.offsetWidth,h=tk.offsetHeight;if(w+'x'+h===last)return;last=w+'x'+h;
+      svg.innerHTML='<path d="'+whole(w,h)+'" fill="#FDFBF7"/><path d="'+band(h)+'" style="fill:var(--c)"/><line x1="64.25" y1="12" x2="64.25" y2="'+(h-12)+'" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="4 3"/><path d="'+whole(w-1,h-1)+'" transform="translate(.5 .5)" fill="none" style="stroke:var(--c)"/>';
+    }
+    draw();new ResizeObserver(draw).observe(tk);
+  });
+
+  // Les deux tickets glissent tout seuls, calmement, jusqu'à ce qu'on y touche
+  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rail=document.getElementById('rail'),bs=document.querySelectorAll('.seg button');
+  var PAUSE=4500,DUREE=1100,cur=0,timer=0,raf=0,libre=!calme,vu=false;
+  function fin(){return rail.scrollWidth-rail.clientWidth}
+  function mark(i){cur=i;bs.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i)})}
+  function go(i,ms){
+    cancelAnimationFrame(raf);
+    var a=rail.scrollLeft,z=i?fin():0,t0=0;
+    mark(i);
+    if(calme||!ms){rail.scrollLeft=z;return}
+    rail.classList.add('auto');
+    raf=requestAnimationFrame(function pas(t){
+      t0=t0||t;var k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      rail.scrollLeft=a+(z-a)*e;
+      if(k<1)raf=requestAnimationFrame(pas);else rail.classList.remove('auto');
+    });
+  }
+  function suite(){clearTimeout(timer);if(libre&&vu&&!document.hidden&&fin()>21)timer=setTimeout(function(){go(cur?0:1,DUREE);suite()},PAUSE+DUREE)}
+  function stop(){libre=false;clearTimeout(timer)}
+  function main(){stop();cancelAnimationFrame(raf);rail.classList.remove('auto')}
+  bs.forEach(function(b){b.addEventListener('click',function(){stop();go(+b.dataset.i,400)})});
+  rail.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')main()});
+  // Au doigt : descendre dans la page n'arrête pas les tickets, les glisser ou les toucher, oui
+  var x0=0,y0=0,bouge=false,ici={passive:true};
+  rail.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;bouge=false},ici);
+  rail.addEventListener('touchmove',function(e){var x=Math.abs(e.touches[0].clientX-x0),y=Math.abs(e.touches[0].clientY-y0);if(x>8||y>8)bouge=true;if(x>8&&x>y)main()},ici);
+  rail.addEventListener('touchend',function(){if(!bouge)main()},ici);
+  rail.addEventListener('keydown',stop);
+  rail.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))main()},{passive:true});
+  rail.addEventListener('scroll',function(){if(!rail.classList.contains('auto'))mark(rail.scrollLeft>fin()/2?1:0)},{passive:true});
+  document.addEventListener('visibilitychange',suite);addEventListener('resize',suite);
+  new IntersectionObserver(function(e){vu=e[0].isIntersecting;suite()},{threshold:.5}).observe(rail);
+
+  // Le téléphone : au doigt, avec les points ou les flèches, jamais tout seul
+  var ecr=document.getElementById('ecr'),leg=document.getElementById('leg'),pts=document.querySelectorAll('.pts button'),fg=document.querySelector('.fl.g'),fd=document.querySelector('.fl.d'),ou=0,anim=0;
+  function pose(i){if(i===ou)return;ou=i;leg.textContent=ecr.children[i].dataset.l;pts.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});fg.disabled=!i;fd.disabled=i===pts.length-1}
+  function ecran(i){
+    i=Math.max(0,Math.min(pts.length-1,i));cancelAnimationFrame(anim);
+    var a=ecr.scrollLeft,z=i*ecr.clientWidth,t0=0;pose(i);
+    if(calme){ecr.scrollLeft=z;return}
+    ecr.style.scrollSnapType='none';
+    anim=requestAnimationFrame(function pas(t){t0=t0||t;var k=Math.min(1,(t-t0)/300);ecr.scrollLeft=a+(z-a)*(1-Math.pow(1-k,3));if(k<1)anim=requestAnimationFrame(pas);else ecr.style.scrollSnapType=''});
+  }
+  pts.forEach(function(b){b.addEventListener('click',function(){ecran(+b.dataset.i)})});
+  fg.addEventListener('click',function(){ecran(ou-1)});fd.addEventListener('click',function(){ecran(ou+1)});
+  ecr.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();ecran(ou+d)}});
+  ecr.addEventListener('touchstart',function(){cancelAnimationFrame(anim);ecr.style.scrollSnapType=''},ici);
+  ecr.addEventListener('scroll',function(){if(!ecr.style.scrollSnapType)pose(Math.round(ecr.scrollLeft/ecr.clientWidth))},{passive:true});
+  addEventListener('resize',function(){ecr.scrollLeft=ou*ecr.clientWidth});
+
+  // Les photos se posent une seule fois en arrivant à l'écran
+  if(!calme){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');e.target.classList.remove('att');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add('att');io.observe(x)}});
+  }
+})();
 </script>
 </body>
 </html>
